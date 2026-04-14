@@ -2,7 +2,7 @@ package boardgame;
 
 import java.io.Serializable;
 
-public class Piece implements Serializable{
+public abstract class Piece implements Serializable{
 	private static final long serialVersionUID = 1L;
 	
 	protected Position position;
@@ -15,4 +15,24 @@ public class Piece implements Serializable{
 	public Board getBoard() {
 		return board;
 	}
+	
+	public abstract boolean[][] possibleMoves();
+	
+	
+	public boolean possibleMoves(Position position) {
+		return possibleMoves()[board.getRows()][board.getColumns()];
+	}
+	
+	public boolean isThereAnyPossibleMoves() {
+		boolean[][] mat = possibleMoves();
+		for(int i = 0; i< mat.length; i++) {
+			for(int j = 0; j < mat[0].length; j++) {
+				if(mat[i][j]) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+	
 }
