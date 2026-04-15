@@ -59,7 +59,7 @@ public class UI {
 	
 	public static ChessPosition readChessPosition(Scanner input) {
 		try {
-			String s = input.nextLine();
+			String s = input.nextLine().toLowerCase();
 			char column = s.charAt(0);
 			int row = Integer.parseInt(s.substring(1));
 			return new ChessPosition(column, row);
