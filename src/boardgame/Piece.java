@@ -19,8 +19,8 @@ public abstract class Piece implements Serializable{
 	public abstract boolean[][] possibleMoves();
 	
 	
-	public boolean possibleMoves(Position position) {
-		return possibleMoves()[board.getRows()][board.getColumns()];
+	public boolean possibleMove(Position position) {
+		return possibleMoves()[position.getRow()][position.getColumn()];
 	}
 	
 	public boolean isThereAnyPossibleMoves() {
